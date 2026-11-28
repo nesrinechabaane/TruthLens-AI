@@ -1,0 +1,37 @@
+# Règles d'audit TruthLens AI
+#
+# check        : consistency (mêmes valeurs partout) | required (information obligatoire)
+# severity     : haute | moyenne | faible
+# tolerance    : écart accepté (montant pour le budget, jours pour les dates)
+# scope        : pour "required" -> any (au moins un document) | all (chaque document)
+# document_types (optionnel) : limite la règle à certains types
+#   contrat, rapport_financier, facture, bon_de_commande, avenant, autre
+
+# En cas de désaccord, ordre de priorité du document qui sert de référence.
+reference_priority: [avenant, contrat, bon_de_commande]
+
+rules:
+  - field: budget
+    check: consistency
+    severity: haute
+
+  - field: delivery_date
+    check: consistency
+    severity: haute
+
+  - field: supplier
+    check: required
+    scope: all
+    severity: moyenne
+
+  - field: supplier
+    check: consistency
+    severity: haute
+
+  - field: client
+    check: consistency
+    severity: moyenne
+
+  - field: reference
+    check: consistency
+    severity: faible
